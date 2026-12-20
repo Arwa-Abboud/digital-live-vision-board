@@ -8,6 +8,22 @@ It was made by **Arwa Abboud** for her vision board workshops, and is shared her
 
 **Live page:** https://arwa-abboud.github.io/digital-live-vision-board/
 
+![The vision board tab: a full collage of photos and words](docs/vision-board.jpg)
+
+---
+
+## A look inside
+
+| My dashboard | On your phone |
+|---|---|
+| <img src="docs/dashboard.jpg" alt="The dashboard: main goal, life balance wheel, goals with progress bars, daily reminder, gratitude tree, habits, savings jar, small wins, gallery and monthly reflection" width="480"> | <img src="docs/phone.jpg" alt="The vision board and dashboard on a phone" width="420"> |
+
+**My questionnaire** fills the whole page from your answers:
+
+<img src="docs/questionnaire.jpg" alt="The questionnaire tab" width="700">
+
+The page opens with example entries (a made-up attendee called Sara) so you can see how it looks when it's full.
+
 ---
 
 ## What's inside
@@ -43,6 +59,9 @@ Your entries save in this browser automatically. If you only use one device, you
 ### Keep your board on all your devices (optional)
 
 1. Press **☁ Connect Google Drive** under the tabs.
+
+   <img src="docs/connect-google.jpg" alt="The Connect Google Drive button under the tabs" width="480">
+
 2. Sign in with **your own** Google account and allow access. Google will say the page can "see, create and delete its own configuration data in your Google Drive". That is a small hidden app folder that only this page can use. It **cannot** see any of your other Drive files.
 3. Your board is saved there. On your other phone or computer, open the page, press **Connect Google Drive** with the same account, and your board appears.
 4. After that it syncs by itself when you make changes. Press **↻ Sync now** any time.

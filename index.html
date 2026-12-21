@@ -256,10 +256,102 @@ body[data-font=script] :is(li,label,td,input,textarea,small,blockquote,.note p,.
 .fonts{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin:-2px 0 8px;font:17px "Patrick Hand",cursive;color:var(--soft)}
 .fonts button{min-height:38px;padding:4px 14px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
 .fonts button[aria-pressed=true]{border-color:var(--p)}
+
+/* Version 3: tabs instead of one long page */
+.tabs .sbt{display:none}
+.look{max-width:max-content;margin:0 auto 8px;text-align:center}
+.look>summary{cursor:pointer;list-style:none;display:inline-block;min-height:36px;padding:4px 16px;border-radius:999px;border:2px solid var(--line);background:var(--card);font:17px "Patrick Hand",cursive;color:var(--soft)}
+.look>summary::-webkit-details-marker{display:none}
+.look[open]>summary{border-color:var(--p);color:var(--ink);margin-bottom:10px}
+.tabs{position:sticky;top:0;z-index:40;gap:4px;flex-wrap:nowrap;margin:0 auto 26px;padding:6px;max-width:100%;width:max-content;overflow-x:auto;scrollbar-width:none;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-radius:999px;border:2px solid var(--line)}
+.tabs button{display:flex;align-items:center;gap:7px;min-height:46px;padding:4px 16px;font-size:19px;white-space:nowrap;border-color:transparent;background:transparent}
+.tabs button i{font-style:normal;font-size:18px;line-height:1}
+.tabs button:hover{border-color:var(--line);background:var(--card)}
+.tabs button[aria-selected=true]{background:var(--p);border-color:var(--p);color:#fff}
+.tabs button:focus-visible{outline:3px solid var(--p2);outline-offset:2px}
+body:not([data-tab=today]) header .note{display:none}
+body:not([data-tab=today]) header{grid-template-columns:minmax(0,1fr);padding-bottom:8px}
+body:not([data-tab=today]) h1{font-size:clamp(34px,4.6vw,52px)!important}
+#tab-dash .grid>.c{grid-column:span 6}
+#tab-dash .grid>.c:is([data-p=gratitude],[data-p=habits]){grid-column:span 12}
+#tab-dash .grid>.c[data-p=habits]{max-width:860px;width:100%;justify-self:center}
+#tab-dash .grid>.c.rem{grid-column:span 7}#tab-dash .grid>.c[data-p=today]:not(.rem){grid-column:span 5}
+@media(min-width:981px){#tab-dash .grid>.c[data-p=goals]{grid-column:span 4}}
+@media(max-width:980px){#tab-dash .grid>.c.c.c{grid-column:span 12}}
+#tab-dash [data-p][hidden]{display:none!important}
+@media(min-width:900px){
+ body{padding-left:220px}
+ .tabs{position:fixed;left:0;top:0;bottom:0;width:220px;box-sizing:border-box;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:6px;margin:0;padding:28px 14px;max-width:none;border-radius:0;border-width:0 2px 0 0;background:var(--card);overflow-y:auto;box-shadow:6px 0 18px -14px rgba(0,0,0,.25)}
+ .tabs .sbt{display:block;padding:0 12px 14px;margin-bottom:8px;border-bottom:2px dashed var(--line);line-height:1.15}
+ .tabs .sbt b{display:block;font:26px "Patrick Hand",cursive;color:var(--p);overflow-wrap:anywhere}
+ .tabs .sbt small{display:block;margin-top:4px;font:15px "Patrick Hand",cursive;color:var(--p2);letter-spacing:.04em}
+ .tabs button{justify-content:flex-start;width:100%;border-radius:14px;padding:6px 18px;min-height:50px;font-size:21px}
+ .tabs button i{width:26px;text-align:center;font-size:20px}
+ body header{padding-bottom:30px!important}
+}
+@media(max-width:700px){
+ .wrap{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
+ .tabs{position:fixed;top:auto;bottom:0;left:0;right:0;width:auto;max-width:none;overflow:visible;margin:0;border-radius:20px 20px 0 0;border-width:2px 0 0;padding:6px 4px calc(6px + env(safe-area-inset-bottom));justify-content:space-around;gap:0;background:var(--card);box-shadow:0 -6px 18px -10px rgba(0,0,0,.25)}
+ .tabs button{flex:1 1 0;min-width:0;flex-direction:column;justify-content:center;gap:2px;padding:6px 0;min-height:52px;border-radius:12px;font-size:12px;line-height:1.1;letter-spacing:-.01em}
+ .tabs button i{font-size:22px}
+ .tabs button span{white-space:normal;text-align:center;max-width:100%}
+ .tabs #t-q span{font-size:0}.tabs #t-q span::after{content:'My answers';font-size:12px}
+ .tabs button[aria-selected=true]{background:color-mix(in srgb,var(--p) 16%,var(--card));border-color:transparent;color:var(--p)}
+ body:not([data-tab=today]) h1{font-size:34px!important}
+ body:not([data-tab=today]) .ribbon{display:none}
+ header{padding-bottom:6px}
+ body:not([data-tab=today]) header{padding-bottom:22px}
+}
+
+/* Small wins: show 4 at a time, scroll for more */
+.wins{max-height:166px;overflow-y:auto;overscroll-behavior:contain;padding-right:6px;scrollbar-width:thin;scrollbar-color:var(--a2) transparent}
+.wins:has(input){max-height:190px}
+.wins::-webkit-scrollbar{width:6px}.wins::-webkit-scrollbar-thumb{background:var(--a2);border-radius:6px}
+/* Savings jar: numbers on top, big jar below filling the card */
+.c:has(>.jar){display:flex;flex-direction:column}
+.jar{display:flex;flex-direction:column;align-items:stretch;gap:14px;flex:1}
+.jar svg{order:2;flex:1 1 0;width:100%;min-height:215px;max-height:260px}
+
+/* Reflection answers in the theme colour */
+.refl textarea{color:var(--p);font-size:17px}
+.refl textarea::placeholder{color:var(--soft)}
+
+.jarv .jwave{animation:jw 4s linear infinite}.jarv .jwave2{animation:jw 6s linear infinite reverse}
+@keyframes jw{from{transform:translateX(0)}to{transform:translateX(80px)}}
+@media(prefers-reduced-motion:reduce){.jarv .jwave,.jarv .jwave2{animation:none}#jLevel{transition:none!important}}
+
+.hwk{margin:0 0 6px;font-size:14px;color:var(--soft)}.hwk b{color:var(--ink)}
+.habits th .hd{font-weight:400;font-size:11px;opacity:.8}
+.habits td button:disabled{opacity:.3;cursor:default}
+.hwks{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 2px 8px;margin-top:10px;border-top:2px dashed var(--line);scrollbar-width:thin;scrollbar-color:var(--a2) transparent;-webkit-overflow-scrolling:touch}
+.hwks::-webkit-scrollbar{height:6px}.hwks::-webkit-scrollbar-thumb{background:var(--a2);border-radius:6px}
+.hwks button{flex:0 0 auto;scroll-snap-align:center;display:grid;gap:4px;min-width:118px;padding:8px 12px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);text-align:left;cursor:pointer}
+.hwks button b{font:17px "Patrick Hand",cursive;white-space:nowrap}
+.hwks button i{display:block;height:6px;border-radius:6px;background:linear-gradient(90deg,var(--p2) var(--p),var(--line) var(--p))}
+.hwks button small{font:12px Nunito;color:var(--soft)}
+.hwks button[aria-pressed=true]{border-color:var(--p);box-shadow:0 0 0 2px color-mix(in srgb,var(--p) 25%,transparent)}
+.hyn{margin:10px 0 0;justify-content:flex-start}.hyn+.hwks{margin-top:4px;border-top:0}.gyn{margin:0 0 6px}
+.gal{max-height:min(640px,70vh);overflow-y:auto;padding:8px 10px 12px 6px;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--a2) transparent}
+.gal::-webkit-scrollbar{width:6px}.gal::-webkit-scrollbar-thumb{background:var(--a2);border-radius:6px}
+.yrbar{max-width:760px;margin:0 auto 18px;padding:12px 16px;border:2px dashed var(--p);border-radius:16px;background:var(--card);text-align:center}
+.yrbar.quiet{border:0;background:none;padding:0;margin-bottom:10px}.yrbar.quiet .yrpast{margin:0}
+.yrbar p{margin:0 0 8px}.yrbar p:last-child{margin-bottom:0}.yrbar .yrpast{font-size:14px;color:var(--soft);margin-top:8px}
+body.viewing .yrbar{position:sticky;top:8px;z-index:45;border-style:solid;box-shadow:0 8px 20px -12px rgba(0,0,0,.3)}
+body.viewing #tab-dash,body.viewing #tab-board,body.viewing #tab-q,body.viewing header{pointer-events:none}
+body.viewing :is(.mnav,.hwks,.mnav *,.hwks *,.gal,.wins){pointer-events:auto}
+body.viewing :is(#vbEdit,#galAdd,.pol .x,#wnAdd,#hEdit,#addBtn,#qf button[type=submit]){display:none!important}
+.gyrs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:0 0 6px;grid-column:1/-1}.gyrs[hidden]{display:none}
+.gyrs button{display:grid;justify-items:center;min-width:84px;padding:6px 14px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;line-height:1.1}
+.gyrs button b{font:19px "Patrick Hand",cursive}.gyrs button small{font:11px Nunito;color:var(--soft)}
+.gyrs button[aria-pressed=true]{background:var(--p);border-color:var(--p);color:#fff}.gyrs button[aria-pressed=true] small{color:#fff;opacity:.85}
+#map{transition:opacity .18s ease,transform .18s ease}#map.gfade{opacity:0;transform:scale(.97)}
+@media(prefers-reduced-motion:reduce){#map{transition:none}}
+.hyrs{margin:12px 0 0;justify-content:flex-start}.hyrs+.hyn+.hwks{margin-top:6px;border-top:0}
 </style>
 </head>
 <body data-skin="lavender">
 <div class="wrap">
+  <details class="look"><summary>✿ Style &amp; font</summary>
   <div class="skins" role="group" aria-label="Choose a style">Choose your style:
     <button data-s="lavender"><i style="background:linear-gradient(135deg,#c9b5ec 50%,#f6b3c6 50%)"></i>Lavender dream</button>
     <button data-s="cherry"><i style="background:repeating-linear-gradient(0deg,#b3202e 0 5px,#f7d3d3 5px 10px)"></i>Cherry gingham</button>
@@ -273,19 +365,26 @@ body[data-font=script] :is(li,label,td,input,textarea,small,blockquote,.note p,.
     <button data-f="serif" type="button" style="font:900 16px 'Playfair Display',serif">Classic</button>
     <button data-f="modern" type="button" style="font:700 16px Nunito,sans-serif">Modern</button>
   </div>
+  </details>
 
   <header>
     <div class="note"><b>Today's intention ♡</b><textarea id="intent" aria-label="Today's intention">I choose to be steady, kind and brave today.</textarea></div>
-    <div><h1><span id="who">My</span> Dream Life <span>2027</span></h1><span class="ribbon">♡ Dream it. Plan it. Become it. ♡</span></div>
+    <div><h1><span id="who">My</span> Dream Life <span class="py">2027</span></h1><span class="ribbon">♡ Dream it. Plan it. Become it. ♡</span></div>
     <div class="note r" id="wordNote"><b>Reminder ♡</b>Big dreams start with small steps every day. Be patient with yourself.</div>
   </header>
 
   <nav class="tabs" role="tablist" aria-label="Pages">
-    <button role="tab" id="t-dash" aria-selected="true" aria-controls="tab-dash">My dashboard</button>
-    <button role="tab" id="t-board" aria-selected="false" aria-controls="tab-board">My vision board ✦</button>
-    <button role="tab" id="t-q" aria-selected="false" aria-controls="tab-q">My questionnaire ✎</button>
+    <div class="sbt" aria-hidden="true"><b id="sbName">My <span class="py">2027</span> ♡</b><small>Becoming <span class="py">2027</span></small></div>
+    <button role="tab" id="t-today" aria-selected="true" aria-controls="tab-dash"><span>Today</span></button>
+    <button role="tab" id="t-goals" aria-selected="false" aria-controls="tab-dash"><span>Goals</span></button>
+    <button role="tab" id="t-gratitude" aria-selected="false" aria-controls="tab-dash"><span>Gratitude</span></button>
+    <button role="tab" id="t-habits" aria-selected="false" aria-controls="tab-dash"><span>Habits</span></button>
+    <button role="tab" id="t-board" aria-selected="false" aria-controls="tab-board"><span>Vision board</span></button>
+    <button role="tab" id="t-reflect" aria-selected="false" aria-controls="tab-dash"><span>Reflect</span></button>
+    <button role="tab" id="t-q" aria-selected="false" aria-controls="tab-q"><span>My answers</span></button>
   </nav>
 
+  <div class="yrbar" id="yrBar" hidden></div>
   <p class="sub" id="sync" hidden style="display:none"></p>
   <div class="gd" id="gd" hidden><button class="btn ghost sm" id="gdBtn" type="button">☁ Connect Google Drive</button><button class="btn ghost sm" id="gdOff" type="button" hidden>Disconnect</button><span class="sub" id="gdMsg" role="status">Optional: see your board on all your devices. It is saved in your own Google Drive, never on this website.</span></div>
   <section class="c" id="signin" hidden style="max-width:640px;margin:0 auto 14px;text-align:center">
@@ -306,9 +405,9 @@ body[data-font=script] :is(li,label,td,input,textarea,small,blockquote,.note p,.
     <p style="margin:6px 0 0"><button type="button" class="btn" id="mvLoad">Load my page</button></p>
     <p class="sub" id="mvMsg" aria-live="polite" style="margin:6px 0 0">Your words, goals, habits, gratitude and wins move with the code. Photos you added stay on the device where you added them.</p>
   </details>
-  <div id="tab-dash" role="tabpanel" aria-labelledby="t-dash">
+  <div id="tab-dash" role="tabpanel" aria-labelledby="t-today">
   <div class="grid">
-    <section class="c">
+    <section class="c" data-p="goals">
       <h2>My main goal this year ♡</h2>
       <p class="big" id="bigGoal">Run a 10k race</p>
       <p class="sub" id="bigSub">By October 2027 · Why: to feel strong and show my daughter what's possible.</p>
@@ -316,7 +415,7 @@ body[data-font=script] :is(li,label,td,input,textarea,small,blockquote,.note p,.
       <div id="bigExtra"></div>
     </section>
 
-    <section class="c">
+    <section class="c" data-p="reflect">
       <h2 class="alt">Life balance</h2>
       <div class="mnav"><button type="button" id="wPrev" aria-label="Previous month">‹</button><b id="wMon" aria-live="polite"></b><button type="button" id="wNext" aria-label="Next month">›</button></div>
       <svg class="wheel" id="wheel" viewBox="-160 -150 320 300" role="img" aria-label="Life balance wheel"></svg>
@@ -325,12 +424,12 @@ body[data-font=script] :is(li,label,td,input,textarea,small,blockquote,.note p,.
       <div class="wform" id="wform" hidden></div>
     </section>
 
-    <section class="c">
+    <section class="c" data-p="goals">
       <div class="htop"><h2>My goals by life area</h2><button class="btn ghost sm" id="gEdit" type="button" hidden style="display:none">Update progress</button></div>
       <ul class="ol" id="goals"></ul>
     </section>
 
-    <section class="c rem" id="reminder">
+    <section class="c rem" id="reminder" data-p="today">
       <h2 class="alt">Today's reminder ♡</h2>
       <div>
         <span class="kind" id="rk"></span>
@@ -341,14 +440,15 @@ body[data-font=script] :is(li,label,td,input,textarea,small,blockquote,.note p,.
       <div class="msg"><b>Reminder</b><span id="rr"></span></div>
     </section>
 
-    <section class="c w12" id="gratitude">
+    <section class="c w12" id="gratitude" data-p="gratitude">
       <h2 class="alt">365 days of gratitude ♡</h2>
       <div class="gr">
-        <div class="mapw"><svg class="map" id="map" viewBox="0 0 600 600" role="img" aria-label="Gratitude mind map, one leaf per day"></svg><div class="zoom" id="zoom" role="dialog" aria-modal="false" aria-label="Gratitude leaf" hidden><button class="zx" id="zx" type="button" aria-label="Close">×</button><small id="zd"></small><p id="zt"></p></div><form class="zoom askb" id="askb" aria-label="Today's gratitude" hidden><button class="zx" id="ax" type="button" aria-label="Not now">×</button><small id="ad"></small><p class="askq">What is one thing you're grateful for today?</p><input id="gin" maxlength="140" placeholder="Today I'm grateful for..." aria-label="Today I'm grateful for" autocomplete="off"><button class="btn" type="submit" id="gbtn">Add to my tree ♡</button></form></div>
+        <div class="gyrs" id="gyrs" role="group" aria-label="Choose a year" hidden></div><div class="mapw"><svg class="map" id="map" viewBox="0 0 600 600" role="img" aria-label="Gratitude mind map, one leaf per day"></svg><div class="zoom" id="zoom" role="dialog" aria-modal="false" aria-label="Gratitude leaf" hidden><button class="zx" id="zx" type="button" aria-label="Close">×</button><small id="zd"></small><p id="zt"></p></div><form class="zoom askb" id="askb" aria-label="Today's gratitude" hidden><button class="zx" id="ax" type="button" aria-label="Not now">×</button><small id="ad"></small><p class="askq">What is one thing you're grateful for today?</p><input id="gin" maxlength="140" placeholder="Today I'm grateful for..." aria-label="Today I'm grateful for" autocomplete="off"><button class="btn" type="submit" id="gbtn">Add to my tree ♡</button></form></div>
         <div>
           <p class="ask" id="ask"></p>
           <button class="btn ghost" id="gchg" type="button"></button>
-          <div class="count"><strong id="gcount">0</strong><span>of 365 days</span></div>
+          <div class="mnav gyn" id="gyNav" hidden><button type="button" id="gyPrev" aria-label="Previous year">‹</button><b id="gyLbl" aria-live="polite"></b><button type="button" id="gyNext" aria-label="Next year">›</button></div>
+          <div class="count"><strong id="gcount">0</strong><span id="gof">of 365 days</span></div>
           <div class="prog" style="--c:var(--p2)"><i id="gbar"></i></div>
           <div class="picked" id="picked"><small>Tap any leaf to open that day.</small>Each day adds a leaf to its month's branch. By the end of the year, the map is full.</div>
           <ul class="recent" id="recent"></ul>
@@ -357,23 +457,42 @@ body[data-font=script] :is(li,label,td,input,textarea,small,blockquote,.note p,.
       </div>
     </section>
 
-    <section class="c w6">
+    <section class="c w6" data-p="habits">
       <div class="htop"><h2>Habits I'm building</h2><button class="btn ghost sm" id="hEdit" type="button" aria-pressed="false">Edit habits</button></div>
-      <table class="habits" id="habits"></table>
-      <p class="sub" style="margin:6px 0 0">🔥 shows how many days in a row you've kept each habit. Past weeks are kept.</p>
+      <p class="hwk" id="hwkLbl" aria-live="polite"></p><table class="habits" id="habits"></table>
+      <div class="gyrs hyrs" id="hyrs" role="group" aria-label="Choose a year" hidden></div><div class="mnav hyn" id="hyNav" hidden style="display:none"><button type="button" id="hyPrev" aria-label="Previous year">‹</button><b id="hyLbl"></b><button type="button" id="hyNext" aria-label="Next year">›</button></div><div class="hwks" id="hwks" role="group" aria-label="Choose a week"></div>
+      <p class="sub" style="margin:6px 0 0">🔥 shows how many days in a row you've kept each habit. Scroll the weeks below to look back or fill in a day you missed.</p>
       <form class="gform hadd" id="hAdd" hidden><input id="hNew" aria-label="New habit" placeholder="Add a habit, e.g. Walk 8,000 steps" autocomplete="off"><button class="btn" type="submit">Add</button></form>
     </section>
 
-    <div class="stk">
-    <section class="c">
+    <section class="c" data-p="goals">
       <h2 class="alt">Savings jar</h2>
       <div class="jar">
-        <svg viewBox="0 0 120 150" aria-hidden="true">
-          <defs><clipPath id="jc"><path d="M22 40 Q14 46 14 60 V128 Q14 142 30 142 H90 Q106 142 106 128 V60 Q106 46 98 40Z"/></clipPath></defs>
-          <rect x="30" y="18" width="60" height="18" rx="5" fill="var(--a1)"/>
-          <rect id="fill" x="0" y="142" width="120" height="0" fill="var(--a2)" clip-path="url(#jc)"/>
-          <path d="M22 40 Q14 46 14 60 V128 Q14 142 30 142 H90 Q106 142 106 128 V60 Q106 46 98 40Z" fill="none" stroke="var(--ink)" stroke-width="3" opacity=".6"/>
-          <path d="M26 60 V118" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".6"/>
+        <svg class="jarv" viewBox="0 0 160 210" role="img" aria-labelledby="jarPct">
+          <defs>
+            <clipPath id="jc"><path d="M38 58 Q20 66 20 88 V178 Q20 198 42 198 H118 Q140 198 140 178 V88 Q140 66 122 58Z"/></clipPath>
+            <linearGradient id="jLiq" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--a2)"/><stop offset=".3" stop-color="var(--p)"/></linearGradient>
+            <linearGradient id="jGlass" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".3"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".2"/></linearGradient>
+          </defs>
+          <path d="M38 58 Q20 66 20 88 V178 Q20 198 42 198 H118 Q140 198 140 178 V88 Q140 66 122 58Z" fill="var(--card)"/>
+          <g clip-path="url(#jc)">
+            <g id="jLevel" transform="translate(0 198)" style="transition:transform 1.2s cubic-bezier(.2,.8,.2,1)">
+              <g class="jwave"><path d="M-160 0 Q-140 -7 -120 0 T-80 0 T-40 0 T0 0 T40 0 T80 0 T120 0 T160 0 T200 0 T240 0 T280 0 T320 0 V220 H-160Z" fill="url(#jLiq)"/></g>
+              <g class="jwave2" opacity=".35"><path d="M-160 4 Q-140 10 -120 4 T-80 4 T-40 4 T0 4 T40 4 T80 4 T120 4 T160 4 T200 4 T240 4 T280 4 T320 4 V220 H-160Z" fill="#fff"/></g>
+            </g>
+            <g fill="#f2c94c" stroke="rgba(0,0,0,.12)" stroke-width="1"><ellipse cx="54" cy="190" rx="13" ry="5"/><ellipse cx="56" cy="185" rx="13" ry="5"/><ellipse cx="104" cy="191" rx="13" ry="5"/><ellipse cx="80" cy="192" rx="13" ry="5"/><ellipse cx="82" cy="187" rx="13" ry="5"/></g>
+            <rect x="20" y="40" width="120" height="160" fill="url(#jGlass)"/>
+          </g>
+          <g stroke="var(--soft)" stroke-width="1.5" opacity=".55" font-size="9" fill="var(--soft)"><path d="M126 164 h8 M126 130 h8 M126 96 h8"/></g>
+          <path d="M38 58 Q20 66 20 88 V178 Q20 198 42 198 H118 Q140 198 140 178 V88 Q140 66 122 58Z" fill="none" stroke="var(--ink)" stroke-width="3" opacity=".55"/>
+          <path d="M32 92 V170" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".7"/><path d="M32 78 v4" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".7"/>
+          <rect x="34" y="44" width="92" height="16" rx="6" fill="var(--a1)" stroke="var(--ink)" stroke-opacity=".35" stroke-width="2"/>
+          <rect x="40" y="22" width="80" height="24" rx="8" fill="var(--a1)" stroke="var(--ink)" stroke-opacity=".35" stroke-width="2"/>
+          <g stroke="#fff" stroke-opacity=".6" stroke-width="2"><path d="M52 26v16M64 26v16M76 26v16M88 26v16M100 26v16M112 26v16"/></g>
+          <path d="M80 14 c-6-8-16-2-10 5l10 9 10-9c6-7-4-13-10-5z" fill="var(--p2)"/>
+          <g class="jtag"><rect x="44" y="106" width="72" height="50" rx="14" fill="var(--card)" opacity=".9"/>
+          <text id="jarPct" x="80" y="135" text-anchor="middle" font-size="27" font-weight="700" fill="var(--p)">0%</text>
+          <text x="80" y="150" text-anchor="middle" font-size="11" fill="var(--soft)">saved ♡</text></g>
         </svg>
         <div>
           <div class="amt" id="amt"></div>
@@ -384,20 +503,14 @@ body[data-font=script] :is(li,label,td,input,textarea,small,blockquote,.note p,.
       </div>
     </section>
 
-    <section class="c">
+    <section class="c" data-p="today">
       <div class="htop"><h2>Small wins ♡</h2><button class="btn ghost sm" id="wnEdit" type="button" aria-pressed="false">Edit</button></div>
       <ul class="ol wins" id="wins"></ul>
       <form class="gform" id="wnAdd" style="margin-top:10px"><input id="wnNew" aria-label="New small win" placeholder="Add a win, big or small" autocomplete="off"><button class="btn" type="submit">Add</button></form>
     </section>
-    </div>
 
-    <section class="c w8">
-      <h2>My gallery</h2>
-      <p class="sub">Tap a picture to change it, tap the caption to rename it, or add as many photos as you like.</p>
-      <div class="gal" id="gal"></div>
-    </section>
 
-    <section class="c">
+    <section class="c" data-p="reflect">
       <h2 class="alt">Monthly reflection</h2>
       <p class="sub" id="ckDay" hidden></p>
       <div class="mnav"><button type="button" id="rPrev" aria-label="Previous month">‹</button><b id="rMon" aria-live="polite"></b><button type="button" id="rNext" aria-label="Next month">›</button></div>
@@ -411,7 +524,7 @@ body[data-font=script] :is(li,label,td,input,textarea,small,blockquote,.note p,.
   </div>
 
   <section id="tab-q" role="tabpanel" aria-labelledby="t-q" hidden>
-    <div class="qintro"><p class="ask" style="margin:0">Let’s map out your 2027 ♡</p><p class="sub">Fill this in before or during the workshop. When you press <b>Fill my page</b>, your dashboard and goals update from your answers. Your answers stay on this device, and you can come back and change them any time.</p></div>
+    <div class="qintro"><p class="ask" style="margin:0">Let’s map out your <span class="py">2027</span> ♡</p><p class="sub">Fill this in before or during the workshop. When you press <b>Fill my page</b>, your dashboard and goals update from your answers. Your answers stay on this device, and you can come back and change them any time.</p></div>
     <form class="qf" id="qf" autocomplete="off"></form>
   </section>
 
@@ -419,6 +532,11 @@ body[data-font=script] :is(li,label,td,input,textarea,small,blockquote,.note p,.
     <div class="board" id="board" aria-label="Vision board canvas"><p class="hint" id="vbHint">Your board is empty. Press ✎ Edit my board to add photos and words ♡</p></div>
     <p style="text-align:center;margin:12px 0 0;display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button class="btn ghost" id="vbEdit" type="button" aria-pressed="false">✎ Edit my board</button><button class="btn" id="vbSave" type="button">Save my board ⤓</button></p>
     <div class="selbar" id="selbar" hidden><button class="btn ghost sm" id="vbFront" type="button">Bring to front</button><button class="btn ghost sm" id="vbBack" type="button">Send to back</button><button class="btn ghost sm" id="vbCrop" type="button" hidden>Crop</button><button class="btn ghost sm" id="vbFrame" type="button" hidden>Frame: none</button><span class="wbar" id="wbar" hidden><span class="wedit"><textarea id="vbEditW" rows="2" aria-label="Edit these words"></textarea><button class="btn sm" id="vbEditSave" type="button">Save words</button></span><label>Font <select id="vbFont"><option value="">Default</option><option value="'Playfair Display',Georgia,serif">Elegant serif</option><option value="'Archivo Black',Impact,sans-serif">Bold</option><option value="'Dancing Script',cursive">Script</option><option value="'Lobster',cursive">Retro</option><option value="'Patrick Hand',cursive">Handwritten</option><option value="Nunito,sans-serif">Simple</option><option value="'Amiri',serif">Amiri (Arabic)</option></select></label><label>Text <input type="color" id="vbInk"></label><label>Background <input type="color" id="vbBg"></label><button class="btn ghost sm" id="vbNoBg" type="button" aria-pressed="false">No background</button><button class="btn ghost sm" id="vbReset" type="button">Reset</button></span><button class="btn ghost sm" id="vbDel" type="button">Remove</button><span class="sub">Arrow keys move it, + and − resize, [ and ] turn.</span></div>
+    <section class="c w12" id="galCard" style="margin-top:30px">
+      <h2>My gallery</h2>
+      <p class="sub">Tap a picture to change it, tap the caption to rename it, or add as many photos as you like.</p>
+      <div class="gal" id="gal"></div>
+    </section>
     <div style="height:18px"></div>
     <div class="c" id="vbAddCard" hidden>
       <h2>Add to my board</h2>
@@ -458,6 +576,7 @@ body[data-font=script] :is(li,label,td,input,textarea,small,blockquote,.note p,.
   <footer><span class="ribbon">Believe ♡ Plan ♡ Act ♡ Grow ♡ Repeat</span>
   <p class="sample" style="font-size:14px;margin-top:14px">This live digital vision board is built by Arwa Abboud. If you need help building your own dashboard, email <a href="mailto:arwa@eltor.co">arwa@eltor.co</a>.</p>
   <p class="sample" style="font-size:13px;margin-top:6px">Your privacy: this website keeps no data. Everything you enter stays in your own browser, and in your own Google Drive if you connect it.</p>
+  <p class="sample" style="font-size:13px;margin-top:6px">Free for personal, non-commercial use. To use it in your business or build your own version, email <a href="mailto:arwa@eltor.co">arwa@eltor.co</a> for support.</p>
   </footer>
 </div>
 
@@ -470,22 +589,36 @@ const $=id=>document.getElementById(id);
 const pad=n=>String(n).padStart(2,'0');
 const dkey=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
 const now=new Date(),today=dkey(now);
+let PY=now.getFullYear()+(now.getMonth()===11?1:0);const CY=now.getFullYear();
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let S={};try{S=JSON.parse(localStorage.getItem('irada-v2b')||'{}')}catch(e){}
+if(!S.py)S.py=PY;if(!S.arc||typeof S.arc!=='object'||Array.isArray(S.arc))S.arc={};
+const VIEW=(()=>{try{const y=sessionStorage.getItem('irada-view');if(y&&S.arc[y]){const keep={arc:S.arc,g:S.g,h:S.h,hl:S.hl,rf:S.rf,wh:S.wh,gal:S.gal,au:S.au,skin:S.skin,font:S.font};Object.assign(S,JSON.parse(S.arc[y]),keep);return +y}sessionStorage.removeItem('irada-view')}catch(e){}return 0})();
+if(VIEW)PY=VIEW;
+document.addEventListener('DOMContentLoaded',()=>document.querySelectorAll('.py').forEach(e=>e.textContent=PY));
+const YK=['q','qa','gp','ms','ws','sav','wins','vb','t_intent'];
+const archiveYear=()=>{const y=S.py||PY-1;if(S.arc[y])return;const o={};YK.forEach(k=>{if(S[k]!==undefined)o[k]=S[k]});o.at=Date.now();S.arc[y]=JSON.stringify(o);
+ const del=S.del=S.del||[];(S.wins||[]).forEach(x=>del.push(x.id));((S.vb&&S.vb.items)||[]).forEach(x=>del.push(x.id));
+ S.q={name:(S.q&&S.q.name)||'',style:(S.q&&S.q.style)||''};S.qa=1;S.gp={};S.ms=[];S.sav=0;S.wins=[];S.vb={v:3,z:1,items:[]};delete S.t_intent;S.py=PY;S.tab='q'};
 let pushT=0,syncDoc=null,lastRT=0,vbDragging=false;
 /* Combine two copies of the page so edits made on another device are kept */
 const isO=v=>v&&typeof v==='object'&&!Array.isArray(v);
+const b64=u=>{let s='';for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return btoa(s)};
+const packS=async o=>{const j=JSON.stringify(o);if(j.length<120000||typeof CompressionStream==='undefined')return {s:j};
+ const u=new Uint8Array(await new Response(new Blob([j]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer());return {z:b64(u)}};
+const readS=async r=>{if(r&&r.z){const bin=atob(r.z),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
+ return JSON.parse(await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('gzip'))).text())}return JSON.parse(r.s)};
 const mergeS=(r,l)=>{const del=new Set([...(r.del||[]),...(l.del||[])]);
  const m=(a,b)=>{if(Array.isArray(a)&&Array.isArray(b)&&[...a,...b].every(x=>isO(x)&&x.id!=null)){const o=new Map();a.forEach(x=>o.set(x.id,x));b.forEach(x=>o.set(x.id,x));return [...o.values()].filter(x=>!del.has(x.id))}
   if(isO(a)&&isO(b)){const o={...a};for(const k in b)o[k]=k in a?m(a[k],b[k]):b[k];return o}return b===undefined?a:b};
  const o=m(r,l);o.del=[...del].slice(-500);if(o.vb&&r.vb&&l.vb)o.vb.z=Math.max(r.vb.z||0,l.vb.z||0);return o};
 const pushNow=async()=>{const o=JSON.parse(JSON.stringify(S));
- try{const sn=await syncDoc.get();if(sn.exists){const r=sn.data()||{};if((r.t||0)>lastRT&&r.t!==o.t){let ro=null;try{ro=JSON.parse(r.s)}catch(e){}
-   if(ro){const mg=mergeS(ro,o);mg.t=Math.max(Date.now(),(r.t||0)+1);mg.sy=1;await syncDoc.set({s:JSON.stringify(mg),t:mg.t});lastRT=mg.t;localStorage.setItem('irada-v2b',JSON.stringify(mg));sessionStorage.setItem('irada-pulled',String(mg.t));location.reload();return}}}}catch(e){}
- await syncDoc.set({s:JSON.stringify(o),t:o.t});lastRT=o.t};
+ try{const sn=await syncDoc.get();if(sn.exists){const r=sn.data()||{};if((r.t||0)>lastRT&&r.t!==o.t){let ro=null;try{ro=await readS(r)}catch(e){}
+   if(ro){const mg=mergeS(ro,o);mg.t=Math.max(Date.now(),(r.t||0)+1);mg.sy=1;await syncDoc.set({...await packS(mg),t:mg.t});lastRT=mg.t;localStorage.setItem('irada-v2b',JSON.stringify(mg));sessionStorage.setItem('irada-pulled',String(mg.t));location.reload();return}}}}catch(e){}
+ await syncDoc.set({...await packS(o),t:o.t});lastRT=o.t};
 let booted=false;
 const pushT_busy=()=>!!pushT&&Date.now()-pushAt<1500;let pushAt=0;
-const save=()=>{pushAt=Date.now();if(booted)S.t=Date.now();try{localStorage.setItem('irada-v2b',JSON.stringify(S))}catch(e){}if(booted&&window.gKick)window.gKick();
+const save=()=>{if(VIEW)return;pushAt=Date.now();if(booted)S.t=Date.now();try{localStorage.setItem('irada-v2b',JSON.stringify(S))}catch(e){}if(booted&&window.gKick)window.gKick();
  if(syncDoc){clearTimeout(pushT);pushT=setTimeout(()=>{pushNow().then(()=>{syncMsg('Saved to your account ✓');gate('ok')}).catch(()=>{syncMsg('Saved on this device only');gate('ro')})},1200)}};
 const syncMsg=t=>{const e=document.getElementById('sync');if(e)e.textContent=t};
 const gate=k=>{const e=document.getElementById('signin');if(!e||sessionStorage.getItem('irada-si-later'))return;
@@ -528,12 +661,12 @@ $('goals').addEventListener('click',e=>{const b=e.target.closest('.gb');if(!b)re
 drawGoals();
 const _unused=()=>areas.map((a,i)=>`<li style="--c:var(${a[5]})"><span class="num">${i+1}</span><div style="flex:1"><b>${esc(a[1])}</b><small>${esc(a[0])} · by ${a[2]} · ${a[3]}%</small><div class="prog"><i style="width:${a[3]}%"></i></div></div></li>`).join('');
 const ms=Q?[1,2,3].map(i=>[qv('bm'+i),FM[+qv('bm'+i+'m')-1]?.slice(0,3)||'',0]).filter(m=>m[0]):[['Run 5 km without stopping','Feb',1],['Join a running group','Apr',0],['Run 8 km','Jul',0],['Race day: 10k','Oct',0]];
-if(Q){$('bigGoal').textContent=qv('big')||'My big goal';$('bigSub').textContent=[qv('bigm')?'By '+FM[+qv('bigm')-1]+' 2027':'',qv('why')?'Why: '+qv('why'):''].filter(Boolean).join(' · ');
+if(Q){$('bigGoal').textContent=qv('big')||'My big goal';$('bigSub').textContent=[qv('bigm')?'By '+FM[+qv('bigm')-1]+' '+PY:'',qv('why')?'Why: '+qv('why'):''].filter(Boolean).join(' · ');
  const ex=[['Letting go of',qv('letgo')],['Cheering me on',qv('support')],['I will celebrate by',qv('celebrate')]].filter(x=>x[1]);
  $('bigExtra').innerHTML=ex.map(x=>`<p class="extra"><b>${x[0]}:</b> ${esc(x[1])}</p>`).join('');
- const nm=qv('name');$('who').textContent=nm?nm+'\u2019s':'My';
+ const nm=qv('name');$('who').textContent=nm?nm+'\u2019s':'My';$('sbName').textContent=(nm?nm+'\u2019s':'My')+' '+PY+' \u2661';
  const bec=[1,2,3].map(i=>qv('bec'+i)).filter(Boolean);
- if(qv('word')||bec.length)$('wordNote').innerHTML=`<b>My word: ${esc(qv('word')||'2027')} ♡</b>${bec.length?'In 2027 I am becoming a woman who '+bec.map(esc).join(', who '):''}`;
+ if(qv('word')||bec.length)$('wordNote').innerHTML=`<b>My word: ${esc(qv('word')||String(PY))} ♡</b>${bec.length?'In '+PY+' I am becoming a woman who '+bec.map(esc).join(', who '):''}`;
  if(S.t_intent==null&&qv('feel'))S.t_intent='Today I choose to feel '+qv('feel')+'.'}
 S.ms=S.ms||ms.map(m=>m[2]);
 const drawMs=()=>{$('ms').innerHTML=ms.map((m,i)=>`<li><button class="dot" style="--c:var(--p2)" aria-pressed="${!!S.ms[i]}" data-i="${i}" aria-label="Mark ${esc(m[0])} done"></button><div><b>${esc(m[0])}</b><small>${m[1]}</small></div></li>`).join('')};
@@ -584,16 +717,32 @@ if(!S.h||typeof S.h!=='object'||Array.isArray(S.h)||Object.values(S.h).some(Arra
  for(let b=14;b>=0;b--){const d=new Date(now);d.setDate(d.getDate()-b);if(b===0)break;const k=wkOf(d),j=(d.getDay()+6)%7;S.h[k]=S.h[k]||{};S.hl.forEach((x,i)=>{const r=S.h[k][x.id]||(S.h[k][x.id]=[0,0,0,0,0,0,0]);r[j]=(i*3+b)%(i+4)!==0?1:0})}}
 if(!S.h[wk])S.h[wk]={};
 const didOn=(id,d)=>{const w=S.h[wkOf(d)];return !!(w&&w[id]&&w[id][(d.getDay()+6)%7])};
-const streak=id=>{const d=new Date(now);if(!didOn(id,d))d.setDate(d.getDate()-1);let n=0;while(n<400&&didOn(id,d)){n++;d.setDate(d.getDate()-1)}return n};
+const streak=id=>{const d=new Date(now);if(!didOn(id,d))d.setDate(d.getDate()-1);let n=0;while(n<5000&&didOn(id,d)){n++;d.setDate(d.getDate()-1)}return n};
 let hEdit=false;
-const drawH=()=>{const W=S.h[wk];
- $('habits').innerHTML=`<tr><th></th>${days.map(d=>`<th>${d}</th>`).join('')}<th title="Days in a row" aria-label="Days in a row">🔥</th>${hEdit?'<th></th>':''}</tr>`+S.hl.map(x=>{const r=W[x.id]||(W[x.id]=[0,0,0,0,0,0,0]);
-  return `<tr><td>${hEdit?`<input data-id="${x.id}" value="${esc(x.n)}" aria-label="Habit name">`:esc(x.n)}</td>${days.map((d,j)=>`<td><button data-id="${x.id}" data-j="${j}" aria-label="${esc(x.n)}, ${dayN[j]}" aria-pressed="${!!r[j]}"><span class="dot" style="--c:var(${x.c})" aria-pressed="${!!r[j]}"></span></button></td>`).join('')}<td class="streak${streak(x.id)>=3?' on':''}">${(n=>`<span aria-label="${n} ${n===1?'day':'days'} in a row">${n}</span>`)(streak(x.id))}</td>${hEdit?`<td><button class="x" data-del="${x.id}" aria-label="Remove ${esc(x.n)}">×</button></td>`:''}</tr>`}).join('')+(S.hl.length?'':'<tr><td colspan="8" class="sub">No habits yet. Tap Edit habits to add one.</td></tr>');
- $('hAdd').hidden=!hEdit;$('hEdit').textContent=hEdit?'Done':'Edit habits';$('hEdit').setAttribute('aria-pressed',hEdit)};
+let vw=wk;
+const wkD=k=>new Date(k+'T12:00');
+const wkName=k=>{const a=wkD(k),b=new Date(a);b.setDate(a.getDate()+6);const f=d=>d.getDate()+' '+d.toLocaleDateString('en-GB',{month:'short'});return f(a)+' – '+f(b)};
+const wkY=k=>{const d=wkD(k);d.setDate(d.getDate()+3);return d.getFullYear()};
+let hY=VIEW||wkY(wk);
+const drawWks=()=>{const box=$('hwks');const ks0=Object.keys(S.h).filter(k=>/^\d{4}-\d\d-\d\d$/.test(k)&&k<=wk).sort();
+ const yrs=[...new Set([wkY(wk),...ks0.map(wkY)])].sort();if(!yrs.includes(hY))hY=wkY(wk);
+ {const yb=$('hyrs');yb.hidden=yrs.length<2;if(yrs.length>1)yb.innerHTML=yrs.map(y=>`<button type="button" data-hy="${y}" aria-pressed="${y===hY}"><b>${y}</b><small>${y===wkY(wk)?'this year':'look back'}</small></button>`).join('')}$('hyLbl').textContent=hY;$('hyPrev').disabled=hY===yrs[0];$('hyNext').disabled=hY===yrs[yrs.length-1];
+ const first=ks0.find(k=>wkY(k)===hY);let st=wkD(first||wk);const lim=new Date(wkD(wk));lim.setDate(lim.getDate()-7*7);if(st>lim)st=lim;
+ const ks=[];for(const d=new Date(st);dkey(d)<=wk;d.setDate(d.getDate()+7)){const k=dkey(d);if(wkY(k)===hY)ks.push(k)}
+ box.innerHTML=ks.map(k=>{const W=S.h[k]||{};let n=0,t=0;S.hl.forEach(x=>{const r=W[x.id]||[];for(let j=0;j<7;j++){t++;if(r[j])n++}});const p=t?Math.round(n/t*100):0;return `<button type="button" data-wk="${k}" aria-pressed="${k===vw}"><b>${k===wk?'This week':wkName(k)}</b><i style="--p:${p}%"></i><small>${p}% done</small></button>`}).join('');
+ const on=box.querySelector('[aria-pressed=true]')||box.lastElementChild;if(on)box.scrollLeft=on.offsetLeft-box.clientWidth/2+on.offsetWidth/2};
+$('hyrs').addEventListener('click',e=>{const b=e.target.closest('button[data-hy]');if(!b)return;hY=+b.dataset.hy;drawWks()});
+$('hyPrev').addEventListener('click',()=>{hY--;drawWks()});$('hyNext').addEventListener('click',()=>{hY++;drawWks()});
+const drawH=()=>{if(!S.h[vw])S.h[vw]={};const W=S.h[vw];const wd=j=>{const d=wkD(vw);d.setDate(d.getDate()+j);return d};
+ $('hwkLbl').innerHTML=vw===wk?'<b>This week</b> · '+wkName(vw):'<b>'+wkName(vw)+'</b> · tap a circle to fill in a day you missed';
+ $('habits').innerHTML=`<tr><th></th>${days.map((d,j)=>`<th>${d}<br><span class="hd">${wd(j).getDate()}</span></th>`).join('')}<th title="Days in a row" aria-label="Days in a row">🔥</th>${hEdit?'<th></th>':''}</tr>`+S.hl.map(x=>{const r=W[x.id]||(W[x.id]=[0,0,0,0,0,0,0]);
+  return `<tr><td>${hEdit?`<input data-id="${x.id}" value="${esc(x.n)}" aria-label="Habit name">`:esc(x.n)}</td>${days.map((d,j)=>`<td><button data-id="${x.id}" data-j="${j}" aria-label="${esc(x.n)}, ${dayN[j]} ${wd(j).getDate()}"${dkey(wd(j))>today?' disabled':''} aria-pressed="${!!r[j]}"><span class="dot" style="--c:var(${x.c})" aria-pressed="${!!r[j]}"></span></button></td>`).join('')}<td class="streak${streak(x.id)>=3?' on':''}">${(n=>`<span aria-label="${n} ${n===1?'day':'days'} in a row">${n}</span>`)(streak(x.id))}</td>${hEdit?`<td><button class="x" data-del="${x.id}" aria-label="Remove ${esc(x.n)}">×</button></td>`:''}</tr>`}).join('')+(S.hl.length?'':'<tr><td colspan="8" class="sub">No habits yet. Tap Edit habits to add one.</td></tr>');
+ $('hAdd').hidden=!hEdit;$('hEdit').textContent=hEdit?'Done':'Edit habits';$('hEdit').setAttribute('aria-pressed',hEdit);drawWks()};
+$('hwks').addEventListener('click',e=>{const b=e.target.closest('button[data-wk]');if(!b)return;vw=b.dataset.wk;drawH()});
 drawH();
 $('habits').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
- if(b.dataset.del){S.hl=S.hl.filter(x=>x.id!==b.dataset.del);delete S.h[wk][b.dataset.del];save();drawH();return}
- const r=S.h[wk][b.dataset.id];r[b.dataset.j]=r[b.dataset.j]?0:1;save();drawH()});
+ if(b.dataset.del){S.hl=S.hl.filter(x=>x.id!==b.dataset.del);(S.del=S.del||[]).push(b.dataset.del);delete S.h[wk][b.dataset.del];save();drawH();return}
+ const W=S.h[vw]||(S.h[vw]={}),r=W[b.dataset.id]||(W[b.dataset.id]=[0,0,0,0,0,0,0]);r[b.dataset.j]=r[b.dataset.j]?0:1;save();drawH()});
 $('habits').addEventListener('input',e=>{const x=S.hl.find(x=>x.id===e.target.dataset.id);if(x){x.n=e.target.value;save()}});
 $('hEdit').addEventListener('click',()=>{hEdit=!hEdit;S.hl=S.hl.filter(x=>x.n.trim());save();drawH();if(hEdit)$('hNew').focus()});
 $('hAdd').addEventListener('submit',e=>{e.preventDefault();const n=$('hNew').value.trim();if(!n)return;const x={id:uid(),n,c:cols[S.hl.length%5]};S.hl.push(x);S.h[wk][x.id]=[0,0,0,0,0,0,0];$('hNew').value='';save();drawH();$('hNew').focus()});
@@ -609,14 +758,14 @@ const idb=(()=>{const mem=new Map();let p;
   del:k=>{mem.delete(k);return tx('readwrite',s=>s.delete(k)).catch(()=>{})}}})();
 const urls={};
 const urlFor=k=>urls[k]?Promise.resolve(urls[k]):idb.get(k).then(b=>b?(urls[k]=URL.createObjectURL(b)):(S.au&&S.au[k])||null);
-const shrink=f=>new Promise(res=>{const u=URL.createObjectURL(f),im=new Image();
- im.onload=()=>{const k=Math.min(1,1400/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.naturalWidth*k));c.height=Math.max(1,Math.round(im.naturalHeight*k));c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);
-  c.toBlob(b=>res({b:b||f,a:c.height/c.width}),f.type==='image/png'?'image/png':'image/jpeg',.86)};
+const shrink=(f,mx=1400,ty)=>new Promise(res=>{const u=URL.createObjectURL(f),im=new Image();
+ im.onload=()=>{const k=Math.min(1,mx/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.naturalWidth*k));c.height=Math.max(1,Math.round(im.naturalHeight*k));c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);
+  c.toBlob(b=>res({b:b||f,a:c.height/c.width}),ty||(f.type==='image/png'?'image/png':'image/jpeg'),.86)};
  im.onerror=()=>{URL.revokeObjectURL(u);res(null)};im.src=u});
 
 /* Savings */
 if(typeof S.sav!=='number')S.sav=7500;const goal=(Q&&parseFloat(qv('save').replace(/[^\d.]/g,'')))||30000;
-const drawSav=()=>{const pr=Math.min(1,S.sav/goal);$('amt').textContent=S.sav.toLocaleString('en')+' AED';$('amtSub').textContent=`of ${goal.toLocaleString('en')} AED · ${Math.round(pr*100)}%`;const h=102*pr;$('fill').setAttribute('y',142-h);$('fill').setAttribute('height',h)};
+const drawSav=()=>{const pr=Math.min(1,S.sav/goal);$('amt').textContent=S.sav.toLocaleString('en')+' AED';$('amtSub').textContent=`of ${goal.toLocaleString('en')} AED · ${Math.round(pr*100)}%`;$('jLevel').setAttribute('transform','translate(0 '+(198-(pr>0?Math.max(8,140*pr):0)).toFixed(1)+')');$('jarPct').textContent=Math.round(pr*100)+'%'};
 drawSav();
 $('addBtn').addEventListener('click',()=>{const v=parseFloat($('add').value);if(v>0){S.sav=Math.round(S.sav+v);$('add').value='';save();drawSav()}});
 
@@ -641,23 +790,28 @@ save();
 const gal=[['Race day','--a4','vb/p/road.jpg'],['Umrah','--a5','vb/p/lantern.jpg'],['My studio','--a3','vb/p/camera.jpg'],['Morning reading','--a2','vb/p/book.jpg'],['Graduation','--a1','vb/p/laptop.jpg'],['Desert trip','--a4','vb/p/dunes.jpg'],['Self-care Sunday','--a3','vb/p/tea.jpg'],['Flowers from Mama','--a5','vb/p/jarflowers.jpg'],['Sunrise walk','--a1','lib/mOcdke2ZQoE.jpg']];
 if(!Array.isArray(S.gal))S.gal=gal.map((g,i)=>({id:'g'+i,cap:g[0],c:g[1],img:0,u:g[2]}));
 const ph=c=>`<svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="var(${c})" opacity=".45"/><circle cx="72" cy="30" r="11" fill="#fff" opacity=".8"/><path d="M0 100 L32 58 L52 78 L72 52 L100 84 V100Z" fill="var(${c})"/></svg>`;
-const drawGal=()=>{$('gal').innerHTML=S.gal.map((g,i)=>`<div class="pol" data-id="${g.id}" style="--r:${[-3,2,-1,3,-2][i%5]}deg"><label class="im">${g.u&&!g.img?`<img src="${esc(g.u)}" alt="${esc(g.cap||'')}">`:ph(g.c)}<input type="file" accept="image/*" aria-label="Change the picture for ${esc(g.cap||'this photo')}"></label><input class="cap" value="${esc(g.cap)}" aria-label="Caption" placeholder="Caption"><button class="x" type="button" aria-label="Remove ${esc(g.cap||'this photo')}">×</button></div>`).join('')+`<label class="pol add">+ Add photos<input type="file" id="galAdd" accept="image/*" multiple aria-label="Add photos to the gallery"></label>`;
- S.gal.forEach(g=>{if(g.img)urlFor('g:'+g.id).then(u=>{const el=document.querySelector(`.pol[data-id="${g.id}"] .im`);if(u&&el){const img=document.createElement('img');img.alt=g.cap||'';img.src=u;el.querySelector('svg')?.replaceWith(img)}})})};
+const drawGal=()=>{$('gal').innerHTML=`<label class="pol add">+ Add photos<input type="file" id="galAdd" accept="image/*" multiple aria-label="Add photos to the gallery"></label>`+S.gal.map((g,i)=>`<div class="pol" data-id="${g.id}" style="--r:${[-3,2,-1,3,-2][i%5]}deg"><label class="im">${g.u&&!g.img?`<img src="${esc(g.u)}" alt="${esc(g.cap||'')}">`:ph(g.c)}<input type="file" accept="image/*" aria-label="Change the picture for ${esc(g.cap||'this photo')}"></label><input class="cap" value="${esc(g.cap)}" aria-label="Caption" placeholder="Caption"><button class="x" type="button" aria-label="Remove ${esc(g.cap||'this photo')}">×</button></div>`).join('');
+ S.gal.forEach(g=>{if(g.img)urlFor('g:'+g.id).then(u=>{const el=document.querySelector(`.pol[data-id="${g.id}"] .im`);if(u&&el){const img=document.createElement('img');img.alt=g.cap||'';img.loading='lazy';img.decoding='async';img.src=u;el.querySelector('svg')?.replaceWith(img)}})})};
 drawGal();
-const galSet=async(g,f)=>{const r=await shrink(f);if(!r)return;await idb.put('g:'+g.id,r.b);if(urls['g:'+g.id]){URL.revokeObjectURL(urls['g:'+g.id]);delete urls['g:'+g.id]}g.img=1};
+const galSet=async(g,f)=>{const r=await shrink(f,1200,'image/jpeg');if(!r)return;await idb.put('g:'+g.id,r.b);if(urls['g:'+g.id]){URL.revokeObjectURL(urls['g:'+g.id]);delete urls['g:'+g.id]}g.img=1};
 $('gal').addEventListener('change',async e=>{const fs=[...(e.target.files||[])];if(!fs.length||e.target.classList.contains('cap'))return;
- if(e.target.id==='galAdd'){for(const f of fs){const g={id:uid(),cap:'',c:cols[S.gal.length%5],img:0};S.gal.push(g);await galSet(g,f)}}
+ if(e.target.id==='galAdd'){for(const f of fs.reverse()){const g={id:uid(),cap:'',c:cols[S.gal.length%5],img:0};S.gal.unshift(g);await galSet(g,f)}$('gal').scrollTop=0}
  else{const g=S.gal.find(x=>x.id===e.target.closest('.pol').dataset.id);await galSet(g,fs[0])}
  save();drawGal()});
 $('gal').addEventListener('input',e=>{if(!e.target.classList.contains('cap'))return;const g=S.gal.find(x=>x.id===e.target.closest('.pol').dataset.id);g.cap=e.target.value;save()});
-$('gal').addEventListener('click',e=>{const b=e.target.closest('.x');if(!b)return;const id=b.closest('.pol').dataset.id;S.gal=S.gal.filter(x=>x.id!==id);idb.del('g:'+id);save();drawGal()});
+$('gal').addEventListener('click',e=>{const b=e.target.closest('.x');if(!b)return;const id=b.closest('.pol').dataset.id;S.gal=S.gal.filter(x=>x.id!==id);(S.del=S.del||[]).push(id);idb.del('g:'+id);if(S.au)delete S.au['g:'+id];save();drawGal()});
 
 /* Tabs */
-const showTab=t=>{const b=t==='board',q=t==='q';$('tab-dash').hidden=b||q;$('tab-board').hidden=!b;$('tab-q').hidden=!q;$('t-dash').setAttribute('aria-selected',!b&&!q);$('t-board').setAttribute('aria-selected',b);$('t-q').setAttribute('aria-selected',q);S.tab=t;save();if(b)vbDraw()};
-$('t-q').addEventListener('click',()=>showTab('q'));
-$('t-dash').addEventListener('click',()=>showTab('dash'));
-$('t-board').addEventListener('click',()=>showTab('board'));
-document.querySelector('.tabs').addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const o=['dash','board','q'],i=o.indexOf(S.tab||'dash'),t=o[(i+(e.key==='ArrowRight'?1:2))%3];showTab(t);$('t-'+t).focus()}});
+const TABS=['today','goals','gratitude','habits','board','reflect','q'];
+const showTab=t=>{if(t==='dash'||!TABS.includes(t))t='today';const b=t==='board',q=t==='q',d=!b&&!q;
+ $('tab-dash').hidden=!d;$('tab-board').hidden=!b;$('tab-q').hidden=!q;
+ document.querySelectorAll('#tab-dash [data-p]').forEach(x=>x.hidden=x.dataset.p!==t);
+ TABS.forEach(k=>{const el=$('t-'+k);el.setAttribute('aria-selected',k===t);el.tabIndex=k===t?0:-1});
+ {const pan=$(d?'tab-dash':b?'tab-board':'tab-q');let i=0;pan.querySelectorAll('.c').forEach(c=>{if(c.hidden||c.closest('[hidden]'))return;const h=c.querySelector(':scope>h2,:scope>.htop>h2');if(!h)return;h.classList.toggle('alt',i%2===1);i++})}
+ document.body.dataset.tab=t;const ch=S.tab!==t;S.tab=t;if(ch)save();if(b)vbDraw();if(t==='gratitude')window.dispatchEvent(new Event('resize'));
+ if(t==='reflect')['q1','q2','q3'].forEach(k=>fitTa($(k)));if(ch)window.scrollTo({top:0,behavior:'instant'})};
+TABS.forEach(k=>$('t-'+k).addEventListener('click',()=>showTab(k)));
+document.querySelector('.tabs').addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const i=TABS.indexOf(document.body.dataset.tab||'today'),t=TABS[(i+(e.key==='ArrowRight'?1:TABS.length-1))%TABS.length];showTab(t);$('t-'+t).focus()}});
 
 /* Vision board canvas */
 const board=$('board');
@@ -791,7 +945,7 @@ const wallpaper=cv=>{const P=document.createElement('canvas');P.width=1290;P.hei
  const w=P.width-100,h=w*cv.height/cv.width,y=(P.height-h)/2+120;
  x.save();x.shadowColor='rgba(0,0,0,.25)';x.shadowBlur=40;x.shadowOffsetY=16;x.drawImage(cv,50,y,w,h);x.restore();
  x.fillStyle=cs.getPropertyValue('--p').trim()||'#8e6cc6';x.textAlign='center';x.font='700 120px "Dancing Script",cursive';x.fillText('My vision board',P.width/2,y-150);
- x.font='700 96px "Dancing Script",cursive';x.fillStyle=cs.getPropertyValue('--p2').trim()||x.fillStyle;x.fillText('2027',P.width/2,y-40);
+ x.font='700 96px "Dancing Script",cursive';x.fillStyle=cs.getPropertyValue('--p2').trim()||x.fillStyle;x.fillText(String(PY),P.width/2,y-40);
  x.font='44px "Patrick Hand",cursive';x.fillStyle='#7a7180';x.fillText('♡ Dream it. Plan it. Become it. ♡',P.width/2,y+h+110);return P};
 const toPDF=async cv=>{const jb=await new Promise(r=>cv.toBlob(r,'image/jpeg',.92));const jpg=new Uint8Array(await jb.arrayBuffer());
  const PW=842,PH=595,m=24,sc=Math.min((PW-2*m)/cv.width,(PH-2*m)/cv.height),iw=cv.width*sc,ih=cv.height*sc,ix=(PW-iw)/2,iy=(PH-ih)/2;
@@ -820,7 +974,7 @@ $('exTabB').addEventListener('click',()=>exShow('board'));
 $('exTabW').addEventListener('click',()=>exShow('wp'));
 const exSave=async(name,data)=>{if(!dlNS){const u=URL.createObjectURL(data instanceof Blob?data:new Blob([data])),a=document.createElement('a');a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);exMsg('Saved ♡');return}try{await dlNS.save({filename:name,data});exMsg('Saved ♡')}catch(e){exMsg(e&&e.code==='declined'?'Not saved.':e&&e.code==='rate_limited'?'One moment, then try again.':'Saving did not work here. Press and hold (or right-click) the picture to save it.')}};
 $('exDl').addEventListener('click',async()=>{const wp=$('exImg').dataset.w==='wp',c=wp?exWp:exCv;if(!c)return;const b=await new Promise(r=>c.toBlob(r,'image/png'));exSave(wp?'my-vision-board-wallpaper.png':'my-vision-board-2027.png',b)});
-$('exPdf').addEventListener('click',async()=>{if(!exCv)return;exMsg('Making your PDF…');exSave('my-vision-board-2027.pdf',await toPDF(exCv))});
+$('exPdf').addEventListener('click',async()=>{if(!exCv)return;exMsg('Making your PDF…');exSave('my-vision-board-'+PY+'.pdf',await toPDF(exCv))});
 
 
 /* Google Drive sync (optional): each person's own Google Drive, in a private app folder only this page can see */
@@ -835,7 +989,7 @@ const gUpload=async(name,blob,id)=>{if(id){await gFetch(`https://www.googleapis.
 const gGet=id=>gFetch(`https://www.googleapis.com/drive/v3/files/${id}?alt=media`);
 const imgKeys=st=>[...((st.vb&&st.vb.items)||[]).filter(x=>x.t!=='txt'&&!x.u).map(x=>'vb:'+x.id),...(st.gal||[]).filter(g=>g.img).map(g=>'g:'+g.id)];
 const gName=k=>'img-'+k.replace(':','-');
-const gSync=async()=>{if(gBusy||!gTok)return;gBusy=true;gMsg('Syncing with your Google Drive…');
+const gSync=async()=>{if(VIEW||gBusy||!gTok)return;gBusy=true;gMsg('Syncing with your Google Drive…');
  try{const files=await gList(),fmap={};files.forEach(f=>fmap[f.name]=f.id);
   let R=null;if(fmap['vision-board.json']){try{R=await (await gGet(fmap['vision-board.json'])).json()}catch(e){}}
   const L=JSON.parse(JSON.stringify(S)),base=+localStorage.getItem('irada-gdt')||0,lt=L.t||0;let out=L,reload=false;
@@ -856,7 +1010,7 @@ const gConnect=()=>{if(!(window.google&&google.accounts&&google.accounts.oauth2)
    gTok=r.access_token;gTokExp=Date.now()+((+r.expires_in||3600)-60)*1000;localStorage.setItem('irada-gd','1');$('gdBtn').textContent='↻ Sync now';$('gdOff').hidden=false;gSync()},
   error_callback:()=>gMsg('Not connected. Your entries are still saved on this device.')});
  tc.requestAccessToken({prompt:localStorage.getItem('irada-gd')?'':'consent'})};
-if(GCLIENT){$('gd').hidden=false;
+if(GCLIENT&&!VIEW){$('gd').hidden=false;
  if(localStorage.getItem('irada-gd')){$('gdBtn').textContent='↻ Sync now';$('gdOff').hidden=false;gMsg(sessionStorage.getItem('irada-gd-resume')?'Updated from your Google Drive ✓ Press "Sync now" to keep syncing.':'Press "Sync now" to get your latest entries from Google Drive.');sessionStorage.removeItem('irada-gd-resume')}
  $('gdBtn').addEventListener('click',()=>{if(gTok&&Date.now()<gTokExp)gSync();else gConnect()});
  $('gdOff').addEventListener('click',()=>{try{if(gTok)google.accounts.oauth2.revoke(gTok)}catch(e){}gTok=null;localStorage.removeItem('irada-gd');localStorage.removeItem('irada-gdt');$('gdBtn').textContent='☁ Connect Google Drive';$('gdOff').hidden=true;gMsg('Disconnected. Your entries stay on this device, and your copy in Google Drive is untouched.')});
@@ -930,10 +1084,11 @@ if(!S.rf||typeof S.rf!=='object'){S.rf={};const cur={};['q1','q2','q3'].forEach(
 }
 const mLabel=k=>MN[+k.slice(5)-1]+' '+k.slice(0,4);
 const mShift=(k,n)=>{const d=new Date(+k.slice(0,4),+k.slice(5)-1+n,1);return mKey(d)};
-const RF0='2026-12',RF1='2027-12';let rM=mKey()<RF0?RF0:mKey()>RF1?RF1:mKey();
-const drawRf=()=>{const v=S.rf[rM]||{};['q1','q2','q3'].forEach(k=>$(k).value=v[k]||'');$('rMon').textContent=rM===mKey()?mLabel(rM)+' (this month)':mLabel(rM);
+const RF0=[...Object.keys(S.rf||{}).filter(k=>/^\d{4}-\d\d$/.test(k)),(PY-1)+'-12'].sort()[0],RF1=PY+'-12';let rM=mKey()<RF0?RF0:mKey()>RF1?RF1:mKey();
+const fitTa=t=>{t.style.height='auto';t.style.height=(t.scrollHeight+4)+'px'};
+const drawRf=()=>{const v=S.rf[rM]||{};['q1','q2','q3'].forEach(k=>{$(k).value=v[k]||'';requestAnimationFrame(()=>fitTa($(k)))});$('rMon').textContent=rM===mKey()?mLabel(rM)+' (this month)':mLabel(rM);
  $('rPrev').disabled=rM<=RF0;$('rNext').disabled=rM>=RF1};
-['q1','q2','q3'].forEach(k=>$(k).addEventListener('input',()=>{(S.rf[rM]||(S.rf[rM]={}))[k]=$(k).value;save()}));
+['q1','q2','q3'].forEach(k=>$(k).addEventListener('input',()=>{fitTa($(k));(S.rf[rM]||(S.rf[rM]={}))[k]=$(k).value;save()}));
 $('rPrev').addEventListener('click',()=>{if(rM>RF0){rM=mShift(rM,-1);drawRf()}});
 $('rNext').addEventListener('click',()=>{if(rM<RF1){rM=mShift(rM,1);drawRf()}});
 drawRf();
@@ -949,7 +1104,7 @@ const drawWins=()=>{const ul=$('wins');ul.innerHTML='';
   ul.append(li)});
  $('wnEdit').textContent=wnEdit?'Done':'Edit';$('wnEdit').setAttribute('aria-pressed',wnEdit)};
 $('wins').addEventListener('input',e=>{const w=S.wins.find(x=>x.id===e.target.dataset.id);if(w){w.t=e.target.value;save()}});
-$('wins').addEventListener('click',e=>{const b=e.target.closest('button[data-del]');if(!b)return;S.wins=S.wins.filter(x=>x.id!==b.dataset.del);save();drawWins()});
+$('wins').addEventListener('click',e=>{const b=e.target.closest('button[data-del]');if(!b)return;S.wins=S.wins.filter(x=>x.id!==b.dataset.del);(S.del=S.del||[]).push(b.dataset.del);save();drawWins()});
 $('wnEdit').addEventListener('click',()=>{wnEdit=!wnEdit;S.wins=S.wins.filter(x=>x.t.trim());save();drawWins()});
 $('wnAdd').addEventListener('submit',e=>{e.preventDefault();const t=$('wnNew').value.trim();if(!t)return;S.wins.push({id:uid(),t,d:Date.now()});$('wnNew').value='';save();drawWins();$('wnNew').focus()});
 drawWins();
@@ -957,9 +1112,12 @@ drawWins();
 /* Gratitude mind map */
 const sampleTexts=['My mum\'s laugh on the phone','A slow coffee before work','Finishing my run in the rain','Fajr on time','My daughter\'s drawing','A kind message from a friend','Fresh bread from the bakery','Sunset on the drive home','Health to train today','A quiet evening at home','Learning something new','My sister visiting','Clean sheets','A good book chapter','Rain on the window','Finishing a hard task','Dinner with family','A walk on the beach','Being able to give sadaqah','A warm shower after a long day','My cosy blanket','A client who said thank you','Laughing until I cried','Hearing the adhan','My strong legs','A new recipe that worked','Time to read Quran','My plants growing','A good night\'s sleep','A hug from my daughter','Cool morning air','My teachers','Friday family lunch','Feeling calm today','A message from an old friend','The smell of oud','Sunrise over the sea','My car starting first time','A productive morning','Tea with mint'];
 if(!S.g){S.g={};const st=new Date(now);st.setDate(st.getDate()-sampleTexts.length+1);sampleTexts.forEach((t,i)=>{const d=new Date(st);d.setDate(st.getDate()+i);S.g[dkey(d)]={t,s:1}})}
+let gY=VIEW||CY;
 function drawMap(){
  const col=['--a1','--a2','--a3','--a4','--a5'];
- const ents=Object.entries(S.g).sort((a,b)=>a[0]<b[0]?-1:1);
+ const yrs=[...new Set([CY,...Object.keys(S.g).map(k=>+k.slice(0,4))])].sort();if(!yrs.includes(gY))gY=CY;
+ $('gyNav').style.display='none';{const yb=$('gyrs');yb.hidden=yrs.length<2;if(yrs.length>1)yb.innerHTML=yrs.map(y=>{const c=Object.keys(S.g).filter(k=>+k.slice(0,4)===y).length;return `<button type="button" data-gy="${y}" aria-pressed="${y===gY}"><b>${y}</b><small>${c} ${c===1?'leaf':'leaves'}</small></button>`}).join('')}$('gyLbl').textContent=gY===CY?gY+' (this year)':gY;$('gyPrev').disabled=gY===yrs[0];$('gyNext').disabled=gY===yrs[yrs.length-1];
+ const ents=Object.entries(S.g).filter(([k])=>+k.slice(0,4)===gY).sort((a,b)=>a[0]<b[0]?-1:1);
  const by=Array.from({length:12},()=>[]);ents.forEach(([k,v])=>by[+k.slice(5,7)-1].push([k,v]));
  const C=300,R=190;let h='';
  for(let m=0;m<12;m++){const a=(m/12)*2*Math.PI-Math.PI/2,x=C+R*Math.cos(a),y=C+R*Math.sin(a),cx=C+R*.5*Math.cos(a+.25),cy=C+R*.5*Math.sin(a+.25),c=`var(${col[m%5]})`,has=by[m].length;
@@ -970,10 +1128,11 @@ function drawMap(){
   h+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="20" fill="var(--card)" stroke="${c}" stroke-width="3"/><text x="${x.toFixed(1)}" y="${(y+6).toFixed(1)}" text-anchor="middle" font-size="17">${mnames[m]}</text>`}
  h+=`<circle cx="${C}" cy="${C}" r="62" fill="var(--card)" stroke="var(--p2)" stroke-width="3"/><path d="M${C} ${C-8} c-14 -16 -36 -2 -20 16 l20 18 l20 -18 c16 -18 -6 -32 -20 -16z" transform="translate(${C} ${C}) scale(2.3) translate(${-C} ${-C-1})" fill="var(--p2)" opacity=".3"/><text x="${C}" y="${C+8}" text-anchor="middle" font-size="24">Gratitude</text>`;
  $('map').innerHTML=h;
- const n=ents.length;$('gcount').textContent=n;$('gbar').style.width=Math.min(100,n/365*100)+'%';
+ const n=ents.length;const yd=((gY%4===0&&gY%100!==0)||gY%400===0)?366:365;$('gcount').textContent=n;$('gof').textContent='of '+yd+' days in '+gY;$('gbar').style.width=Math.min(100,n/yd*100)+'%';
  $('recent').innerHTML=ents.slice(-4).reverse().map(([k,v])=>`<li><span>${new Date(k+'T12:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'})}</span>${esc(v.t)}</li>`).join('');
  const t=S.g[today];$('ask').textContent=t?'Today\'s leaf is on your tree ♡':'Today\'s leaf is waiting ♡';$('gchg').textContent=t?'Change today\'s gratitude':'Add today\'s gratitude';$('gbtn').textContent=t?'Update my leaf ♡':'Add to my tree ♡';
  $('clear').hidden=!ents.some(([,v])=>v.s);
+ if(gY!==CY){$('ask').textContent=`Your ${gY} tree ♡`;$('gchg').hidden=true}else $('gchg').hidden=false;
 }
 const zoom=$('zoom');
 const mapw=zoom.parentElement;let trail=[],zt=0;
@@ -1007,6 +1166,8 @@ const pick=k=>{const v=S.g[k];if(!v)return;const pk=$('picked');pk.innerHTML='';
 $('map').addEventListener('click',e=>{const g=e.target.closest('.leaf');if(g){pick(g.dataset.k);magnify(g.dataset.k,g)}else closeZoom()});
 $('map').addEventListener('keydown',e=>{const g=e.target.closest('.leaf');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pick(g.dataset.k);magnify(g.dataset.k,g)}});
 askb.addEventListener('submit',e=>{e.preventDefault();const t=$('gin').value.trim();if(!t){$('gin').focus();return}S.g[today]={t};lastNew=today;save();hideAsk();drawMap();pick(today)});
+$('gyrs').addEventListener('click',e=>{const b=e.target.closest('button[data-gy]');if(!b||+b.dataset.gy===gY)return;gY=+b.dataset.gy;try{closeZoom();hideAsk()}catch(x){}const m=$('map');m.classList.add('gfade');setTimeout(()=>{drawMap();m.classList.remove('gfade')},180)});
+$('gyPrev').addEventListener('click',()=>{gY--;drawMap()});$('gyNext').addEventListener('click',()=>{gY++;drawMap()});
 $('clear').addEventListener('click',()=>{for(const k in S.g)if(S.g[k].s)delete S.g[k];save();drawMap()});
 
 /* Skins */
@@ -1036,16 +1197,16 @@ if(!S.qa&&!S.tab)S.tab='q';
  <div class="row">${T('name','Your first name','e.g. Sara')}${T('feel','Three feelings you want most days','calm, confident, energised')}</div>
  <div><label style="margin-bottom:6px">Pick your style</label><div class="styles">${sty.map(([k,n])=>`<label><input type="radio" name="style" value="${k}"${(q.style||S.skin||'lavender')===k?' checked':''}>${n}</label>`).join('')}</div></div>
  </fieldset>
- <fieldset><legend>Part 2 · Look back on 2026</legend>
- ${TA('wins','Three wins from 2026 you are proud of','One per line, e.g.\nRan 5 km without stopping','They go into your small wins')}
- ${TA('learn','What did 2026 teach you about yourself?','')}
+ <fieldset><legend>Part 2 · Look back on ${PY-1}</legend>
+ ${TA('wins','Three wins from '+(PY-1)+' you are proud of','One per line, e.g.\nRan 5 km without stopping','They go into your small wins')}
+ ${TA('learn','What did '+(PY-1)+' teach you about yourself?','')}
  ${T('letgo','What are you letting go of?','a habit, a fear, a thing or a pattern')}
  </fieldset>
  <fieldset><legend>Part 3 · Who you are becoming</legend>
- <p class="sub" style="margin:0">Finish the sentence three times: “In 2027 I am becoming a woman who...”</p>
+ <p class="sub" style="margin:0">Finish the sentence three times: “In ${PY} I am becoming a woman who...”</p>
  <div class="row">${T('bec1','1','prays on time')}${T('bec2','2','moves her body every day')}${T('bec3','3','saves before she spends')}</div>
  ${T('word','Your word of the year','Steady')}
- ${T('big','Your one big goal for 2027','Run a 10k race')}
+ ${T('big','Your one big goal for '+PY,'Run a 10k race')}
  <div class="row"><label>By when ${mo('bigm',q.bigm)}</label>${T('why','Why it matters','to feel strong and show my daughter what’s possible')}</div>
  <p class="sub" style="margin:0">Three milestones on the way</p>
  ${[1,2,3].map(i=>`<div class="row">${T('bm'+i,'Milestone '+i,['Run 5 km without stopping','Join a running group','Run 8 km'][i-1])}<label>Month ${mo('bm'+i+'m',q['bm'+i+'m'])}</label></div>`).join('')}
@@ -1056,7 +1217,7 @@ if(!S.qa&&!S.tab)S.tab='q';
  ${AD.map(a=>`<details${q[a.k+'_goal']?' open':''}><summary>${a.n}</summary><div>
   <p class="sub" style="margin:0">Ideas: ${a.h}.</p>
   <label>Where am I now? <small>1 to 10</small><span class="rng"><input type="range" name="${a.k}_score" min="1" max="10" value="${A(q[a.k+'_score']||5)}"><b>${A(q[a.k+'_score']||5)}</b></span></label>
-  ${TA(a.k+'_vision','My vision: what does a 10 look like by December 2027?','Write it as if it has already happened')}
+  ${TA(a.k+'_vision','My vision: what does a 10 look like by December '+PY+'?','Write it as if it has already happened')}
   ${a.k==='mo'?T('save','Savings target in AED (fills your savings jar)','30000'):''}
   <input type="hidden" name="${a.k}_n" value="${A(q[a.k+'_n']||1)}">
   <div class="gblocks">${Array.from({length:Math.max(1,+q[a.k+'_n']||1)},(_,j)=>GB(a,j+1)).join('')}</div>
@@ -1077,14 +1238,14 @@ if(!S.qa&&!S.tab)S.tab='q';
  f.addEventListener('submit',e=>{e.preventDefault();const d=Object.fromEntries(new FormData(f)),clr=!!d.clear;delete d.clear;S.q=d;
   const qs=k=>(d[k]||'').trim();
   if(!qs('big')&&!Object.keys(d).some(k=>/_goal(_\d+)?$/.test(k)&&qs(k))){$('qMsg').textContent='Add your big goal or at least one life area goal first.';return}
-  S.qa=1;if(d.style)S.skin=d.style;
+  if(S.qa&&PY>(S.py||PY)&&!VIEW){const nq=S.q;archiveYear();S.q=nq}S.py=PY;S.qa=1;if(d.style)S.skin=d.style;
   S.ws=AD.map(a=>+d[a.k+'_score']||5);S.wh={};S.wh[mKey()]=S.ws.slice();S.wu=Date.now();
   S.ms=[0,0,0];S.gp={};
   const hs=AD.flatMap(a=>Object.keys(d).filter(k=>k.startsWith(a.k+'_habit')).map(k=>[qs(k),a.c])).filter(x=>x[0]);
   if(clr){S.g={};S.h={};S.wins=[];S.sav=0;S.rf={};S.vb={v:3,z:1,items:[]};delete S.t_intent}
   if(hs.length){S.hl=hs.map(([n,c])=>({id:uid(),n,c}))}
   const w=qs('wins').split(/\n+/).map(x=>x.trim()).filter(Boolean);
-  if(w.length){S.wins=(S.wins||[]).filter(x=>!x.y26);w.forEach(t=>S.wins.push({id:uid(),t:t+' (2026)',d:Date.now(),y26:1}))}
+  if(w.length){S.wins=(S.wins||[]).filter(x=>!x.y26);w.forEach(t=>S.wins.push({id:uid(),t:t+' ('+(PY-1)+')',d:Date.now(),y26:1}))}
   S.tab='dash';save();location.reload()});
 }
 
@@ -1105,7 +1266,16 @@ if(!S.qa&&!S.tab)S.tab='q';
   const L=document.getElementById('mvLoad');if(!L.dataset.ok){L.dataset.ok='1';L.textContent='Press again to replace this device\'s page';M.textContent='This replaces what is on this device with the page from your code.';return}
   try{localStorage.setItem('irada-v2b-backup',JSON.stringify(S));o.t=Date.now();localStorage.setItem('irada-v2b',JSON.stringify(o))}catch(e){M.textContent='Could not save on this device.';return}
   location.reload()});}
-if(S.tab&&S.tab!=='dash')showTab(S.tab);
+{const yb=$('yrBar'),ys=Object.keys(S.arc).sort().reverse();let h='';
+ if(VIEW){document.body.classList.add('viewing');h=`<p><b>You're looking at your ${VIEW} page</b> · view only</p><button type="button" class="btn" id="yrBack">Back to my ${now.getFullYear()+(now.getMonth()===11?1:0)} page</button>`}
+ else{if(S.qa&&PY>(S.py||PY))h+=`<p><b>Ready for ${PY}? ✦</b> Keep your ${S.py} page to look back on, and start ${PY} fresh. Your habits, gratitude, reflections and gallery stay.</p><button type="button" class="btn" id="yrNew">Start my ${PY} ✦</button>`;
+  if(ys.length)h+=`<p class="yrpast">Past years: ${ys.map(y=>`<button type="button" class="btn ghost sm" data-y="${y}">My ${y} ›</button>`).join(' ')}</p>`}
+ if(h){yb.innerHTML=h;yb.hidden=false;if(!VIEW&&!yb.querySelector('#yrNew'))yb.classList.add('quiet')}
+ yb.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.id==='yrBack'){sessionStorage.removeItem('irada-view');location.reload()}
+  else if(b.dataset.y){sessionStorage.setItem('irada-view',b.dataset.y);sessionStorage.removeItem('irada-pulled');location.reload()}
+  else if(b.id==='yrNew'){if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Tap again to start '+PY;return}archiveYear();save();setTimeout(()=>location.reload(),300)}})}
+showTab(VIEW&&!['q'].includes(S.tab)?S.tab||'today':S.tab||'today');
 booted=true;
 /* Account sync: same entries on every device */
 (async()=>{try{
@@ -1113,9 +1283,9 @@ booted=true;
  if(!db||!user){syncMsg('Saved on this device');gate('out');return}
  const id=await user.id();if(!id){syncMsg('Saved on this device');gate('out');return}
  const d=db.doc('data/users/'+id+'/state');
- const pull=async()=>{const sn=await d.get();
+ const pull=async()=>{if(VIEW)return 0;const sn=await d.get();
   if(sn.metadata&&sn.metadata.fromCache)return -1;
-  if(sn.exists){const r=sn.data()||{};let ro=null;try{ro=JSON.parse(r.s)}catch(e){}
+  if(sn.exists){const r=sn.data()||{};let ro=null;try{ro=await readS(r)}catch(e){}
    if(!S.sy&&S.qa&&ro&&!ro.qa)return 0;
    if(ro&&(!S.sy||r.t>(S.t||0)||(ro.qa&&!S.qa))){try{const o=(S.sy&&lastRT&&(S.t||0)>lastRT)?mergeS(ro,S):ro;if(!S.sy&&S.qa)localStorage.setItem('irada-v2b-backup',JSON.stringify(S));o.sy=1;localStorage.setItem('irada-v2b',JSON.stringify(o));lastRT=r.t||0;if(sessionStorage.getItem('irada-pulled')!==String(r.t)){sessionStorage.setItem('irada-pulled',String(r.t));location.reload();return 'reload'}}catch(e){}}lastRT=Math.max(lastRT,r.t||0);return r.t||0}
   return 0};

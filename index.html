@@ -387,6 +387,7 @@ body.viewing :is(#vbEdit,#galAdd,.pol .x,#wnAdd,#hEdit,#addBtn,#qf button[type=s
   <div class="yrbar" id="yrBar" hidden></div>
   <p class="sub" id="sync" hidden style="display:none"></p>
   <div class="gd" id="gd" hidden><button class="btn ghost sm" id="gdBtn" type="button">☁ Connect Google Drive</button><button class="btn ghost sm" id="gdOff" type="button" hidden>Disconnect</button><span class="sub" id="gdMsg" role="status">Optional: see your board on all your devices. It is saved in your own Google Drive, never on this website.</span></div>
+  <div class="gd bk" id="bk"><button class="btn ghost sm" id="bkSave" type="button">Save a backup file ⤓</button><label class="btn ghost sm" style="cursor:pointer">Load a backup file<input type="file" id="bkLoad" accept=".json,application/json" hidden></label><span class="sub" id="bkMsg" role="status">A backup file holds your whole page, photos included. Keep it private.</span></div>
   <section class="c" id="signin" hidden style="max-width:640px;margin:0 auto 14px;text-align:center">
     <h2 id="siT">Your page, on all your devices ♡</h2>
     <p id="siP" style="margin:6px 0 10px"></p>
@@ -976,6 +977,29 @@ const exSave=async(name,data)=>{if(!dlNS){const u=URL.createObjectURL(data insta
 $('exDl').addEventListener('click',async()=>{const wp=$('exImg').dataset.w==='wp',c=wp?exWp:exCv;if(!c)return;const b=await new Promise(r=>c.toBlob(r,'image/png'));exSave(wp?'my-vision-board-wallpaper.png':'my-vision-board-2027.png',b)});
 $('exPdf').addEventListener('click',async()=>{if(!exCv)return;exMsg('Making your PDF…');exSave('my-vision-board-'+PY+'.pdf',await toPDF(exCv))});
 
+
+
+/* Backup file: whole page + photos in one private .json file the person keeps */
+{const M=t=>{const e=$('bkMsg');if(e)e.textContent=t};
+ if(VIEW)$('bk').hidden=true;
+ const b2d=b=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(b)});
+ $('bkSave').addEventListener('click',async()=>{try{M('Preparing your file…');const o=JSON.parse(JSON.stringify(S));delete o.au;delete o.sy;const im={};
+  for(const k of imgKeys(o)){const b=await idb.get(k);if(b)im[k]=await b2d(b)}
+  const blob=new Blob([JSON.stringify({kind:'irada-backup',v:1,saved:Date.now(),state:o,images:im})],{type:'application/json'});
+  const nm=((S.q&&S.q.name)||'my').trim().replace(/[^\w\u0600-\u06FF-]+/g,'-')+'-vision-board-backup.json';
+  const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=nm;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);
+  M('Saved ♡ Keep this file private: it holds your whole page.')}catch(e){M('Could not make the file here. Try on a computer.')}});
+ let armed=null;
+ $('bkLoad').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
+  try{const j=JSON.parse(await f.text());if(!j||j.kind!=='irada-backup'||!j.state)throw 0;
+   if(armed!==f.name+f.size){armed=f.name+f.size;M('This will replace what is on this page now with the backup. Choose the same file again to confirm.');return}
+   armed=null;M('Loading your page…');
+   for(const [k,d] of Object.entries(j.images||{})){const b=await (await fetch(d)).blob();await idb.put(k,b)}
+   const o=j.state;delete o.au;delete o.sy;o.t=Date.now();
+   try{localStorage.setItem('irada-v2b-backup',JSON.stringify(S))}catch(_){}
+   localStorage.setItem('irada-v2b',JSON.stringify(o));localStorage.removeItem('irada-gdt');location.reload()}
+  catch(_){armed=null;M('That file is not a vision board backup.')}});
+}
 
 /* Google Drive sync (optional): each person's own Google Drive, in a private app folder only this page can see */
 const GCLIENT=(window.VB_GOOGLE_CLIENT_ID||'').trim();

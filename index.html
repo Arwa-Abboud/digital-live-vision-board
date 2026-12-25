@@ -347,6 +347,24 @@ body.viewing :is(#vbEdit,#galAdd,.pol .x,#wnAdd,#hEdit,#addBtn,#qf button[type=s
 #map{transition:opacity .18s ease,transform .18s ease}#map.gfade{opacity:0;transform:scale(.97)}
 @media(prefers-reduced-motion:reduce){#map{transition:none}}
 .hyrs{margin:12px 0 0;justify-content:flex-start}.hyrs+.hyn+.hwks{margin-top:6px;border-top:0}
+
+.pmenu{display:none}
+@media(max-width:700px){
+ .wrap{padding-bottom:calc(24px + env(safe-area-inset-bottom))!important}
+ .pmenu{display:flex;align-items:center;gap:10px;position:sticky;top:8px;z-index:41;width:100%;min-height:54px;margin:0 0 10px;padding:6px 18px;border-radius:999px;border:2px solid var(--p);background:var(--card);color:var(--ink);font:21px "Patrick Hand",cursive;box-shadow:0 8px 18px -12px rgba(0,0,0,.35);cursor:pointer;text-align:left}
+ .pmenu .pm-i{color:var(--p);font-size:22px}
+ .pmenu #pmCur{flex:1;font-weight:700}
+ .pmenu small{font-size:15px;color:var(--soft)}
+ .pmenu .pm-c{order:9;color:var(--p);transition:transform .2s}
+ .pmenu[aria-expanded=true] .pm-c{transform:rotate(180deg)}
+ .tabs,.tabs.tabs{display:none;position:sticky;top:70px;bottom:auto;left:auto;right:auto;z-index:40;width:auto;max-width:none;margin:0 0 16px;padding:10px;grid-template-columns:1fr 1fr;gap:8px;border:2px solid var(--line);border-radius:22px;background:var(--card);box-shadow:0 14px 30px -16px rgba(0,0,0,.35);overflow:visible}
+ .tabs.open{display:grid}
+ .tabs button,.tabs.tabs button{flex-direction:row;justify-content:center;min-height:56px;padding:6px 10px;border-radius:16px;border:2px solid var(--line);background:var(--bg);font-size:19px;line-height:1.1;letter-spacing:0}
+ .tabs button span{white-space:normal}
+ .tabs #t-q span{font-size:inherit}.tabs #t-q span::after{content:none}
+ .tabs #t-q{grid-column:1/-1;border-color:var(--p)}
+ .tabs button[aria-selected=true]{background:var(--p);border-color:var(--p);color:#fff}
+}
 </style>
 </head>
 <body data-skin="lavender">
@@ -373,7 +391,8 @@ body.viewing :is(#vbEdit,#galAdd,.pol .x,#wnAdd,#hEdit,#addBtn,#qf button[type=s
     <div class="note r" id="wordNote"><b>Reminder ♡</b>Big dreams start with small steps every day. Be patient with yourself.</div>
   </header>
 
-  <nav class="tabs" role="tablist" aria-label="Pages">
+  <button type="button" class="pmenu" id="pMenu" aria-expanded="false" aria-controls="pTabs"><span class="pm-i" aria-hidden="true">☰</span><span id="pmCur">Today</span><span class="pm-c" aria-hidden="true">▾</span><small>Pages</small></button>
+  <nav class="tabs" id="pTabs" role="tablist" aria-label="Pages">
     <div class="sbt" aria-hidden="true"><b id="sbName">My <span class="py">2027</span> ♡</b><small>Becoming <span class="py">2027</span></small></div>
     <button role="tab" id="t-today" aria-selected="true" aria-controls="tab-dash"><span>Today</span></button>
     <button role="tab" id="t-goals" aria-selected="false" aria-controls="tab-dash"><span>Goals</span></button>
@@ -1324,6 +1343,15 @@ booted=true;
  setInterval(()=>{if(document.visibilityState==='visible'&&!pushT_busy()&&!vbDragging&&!document.querySelector('textarea:focus,input:focus'))pull().catch(()=>{})},20000);
 }catch(e){syncMsg('Saved on this device');gate('ro')}})();
 }
+
+{const pm=document.getElementById('pMenu'),pt=document.getElementById('pTabs'),cur=document.getElementById('pmCur');
+ const sync=()=>{const b=pt.querySelector('[aria-selected=true]');if(b)cur.textContent=b.textContent.trim()};
+ const set=o=>{pt.classList.toggle('open',o);pm.setAttribute('aria-expanded',o)};
+ pm.addEventListener('click',()=>set(!pt.classList.contains('open')));
+ pt.addEventListener('click',e=>{if(e.target.closest('[role=tab]')){setTimeout(()=>{sync();set(false)},0)}});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')set(false)});
+ document.addEventListener('click',e=>{if(pt.classList.contains('open')&&!e.target.closest('#pTabs,#pMenu'))set(false)});
+ new MutationObserver(sync).observe(pt,{subtree:true,attributes:true,attributeFilter:['aria-selected']});sync()}
 </script>
 </body>
 </html>

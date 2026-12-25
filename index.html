@@ -1229,23 +1229,23 @@ if(!S.qa&&!S.tab)S.tab='q';
  ${T('checkin','Your monthly check-in day','1','A day of the month, 1 to 28')}
  </fieldset>
  <div class="end">${S.qa?'':`<label><input type="checkbox" name="clear" checked> Remove the sample entries (gratitude, habits, wins, savings, sample vision board)</label>`}
- <button class="btn" type="submit">Fill my page ♡</button><span class="sub" id="qMsg" aria-live="polite"></span></div>`;
+ <button class="btn" type="submit">${S.qa?'Update my page ♡':'Fill my page ♡'}</button>${S.qa?'<span class="sub" style="flex-basis:100%">Your habits, streaks, goal progress and wins stay as they are.</span>':''}<span class="sub" id="qMsg" aria-live="polite"></span></div>`;
  f.addEventListener('input',e=>{const t=e.target;if(t.type==='range')t.nextElementSibling.textContent=t.value;
   const d=Object.fromEntries(new FormData(f));delete d.clear;S.q=d;save();$('qMsg').textContent='Saved as you type'});
  f.addEventListener('click',e=>{const ad=e.target.closest('.addg');if(ad){const a=AD.find(x=>x.k===ad.dataset.k),h=f.elements[a.k+'_n'],n=(+h.value||1)+1;if(n>8)return;h.value=n;
    ad.previousElementSibling.insertAdjacentHTML('beforeend',GB(a,n));f.dispatchEvent(new Event('input'));ad.previousElementSibling.lastElementChild.querySelector('input').focus();return}
   const rm=e.target.closest('[data-rm]');if(rm){rm.closest('.gb').remove();f.dispatchEvent(new Event('input'))}});
+ f.addEventListener('keydown',e=>{const t=e.target;if(e.key==='Enter'&&t.tagName==='INPUT'&&!/^(submit|button|checkbox|radio)$/.test(t.type)){e.preventDefault();t.blur()}});
  f.addEventListener('submit',e=>{e.preventDefault();const d=Object.fromEntries(new FormData(f)),clr=!!d.clear;delete d.clear;S.q=d;
   const qs=k=>(d[k]||'').trim();
   if(!qs('big')&&!Object.keys(d).some(k=>/_goal(_\d+)?$/.test(k)&&qs(k))){$('qMsg').textContent='Add your big goal or at least one life area goal first.';return}
-  if(S.qa&&PY>(S.py||PY)&&!VIEW){const nq=S.q;archiveYear();S.q=nq}S.py=PY;S.qa=1;if(d.style)S.skin=d.style;
-  S.ws=AD.map(a=>+d[a.k+'_score']||5);S.wh={};S.wh[mKey()]=S.ws.slice();S.wu=Date.now();
-  S.ms=[0,0,0];S.gp={};
-  const hs=AD.flatMap(a=>Object.keys(d).filter(k=>k.startsWith(a.k+'_habit')).map(k=>[qs(k),a.c])).filter(x=>x[0]);
+  if(S.qa&&PY>(S.py||PY)&&!VIEW){const nq=S.q;archiveYear();S.q=nq}const wasQ=S.qa&&!clr;S.py=PY;S.qa=1;if(d.style)S.skin=d.style;
+  if(!wasQ){S.ws=AD.map(a=>+d[a.k+'_score']||5);S.wh={};S.wh[mKey()]=S.ws.slice();S.ms=[0,0,0];S.gp={}}S.wu=Date.now();
+  const hs=AD.flatMap(a=>Object.keys(d).filter(k=>k.startsWith(a.k+'_habit')).map(k=>[qs(k),a.c,k])).filter(x=>x[0]);
   if(clr){S.g={};S.h={};S.wins=[];S.sav=0;S.rf={};S.vb={v:3,z:1,items:[]};delete S.t_intent}
-  if(hs.length){S.hl=hs.map(([n,c])=>({id:uid(),n,c}))}
+  if(hs.length){if(!wasQ)S.hl=hs.map(([n,c,k])=>({id:uid(),n,c,qk:k}));else{const nk=v=>String(v||'').toLowerCase().replace(/\s+/g,' ').trim();hs.forEach(([n,c,k])=>{const x=S.hl.find(h=>h.qk===k)||S.hl.find(h=>!h.qk&&nk(h.n)===nk(n));if(x){x.n=n;x.qk=k}else S.hl.push({id:uid(),n,c,qk:k})})}}
   const w=qs('wins').split(/\n+/).map(x=>x.trim()).filter(Boolean);
-  if(w.length){S.wins=(S.wins||[]).filter(x=>!x.y26);w.forEach(t=>S.wins.push({id:uid(),t:t+' ('+(PY-1)+')',d:Date.now(),y26:1}))}
+  if(w.length){S.wins=S.wins||[];w.forEach(t=>{const tt=t+' ('+(PY-1)+')';if(!S.wins.some(x=>x.t===tt))S.wins.push({id:uid(),t:tt,d:Date.now(),y26:1})})}
   S.tab='dash';save();location.reload()});
 }
 

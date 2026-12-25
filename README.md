@@ -81,6 +81,10 @@ Your entries save in this browser automatically. If you only use one device, you
 
 Tip: private or incognito windows forget everything when closed. If you connected Google Drive, just connect again to bring your board back.
 
+### Keep a backup file
+
+Press **Save a backup file ⤓** near the top to download your whole page, photos included, as one file. Keep it private. To bring it back on any device, press **Load a backup file**, pick the file, then pick it once more to confirm.
+
 ### At a workshop
 
 1. Bring your phone or laptop, fully charged, and a few photos that inspire you.
